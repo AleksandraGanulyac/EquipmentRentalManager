@@ -1,7 +1,7 @@
 package Equipment;
 
 public class Equipment {
-    int ID;
+    private int ID;
     EquipmentManager equipmentManager;
     private String title;
     private EquipmentCategory category;
