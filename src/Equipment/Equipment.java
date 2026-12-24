@@ -8,8 +8,8 @@ public class Equipment {
     private double price;
     private boolean availability;
 
-    Equipment(int ID, String title, EquipmentCategory category, double price, EquipmentManager equipmentManager){
-        this.ID = ID;
+    Equipment(String title, EquipmentCategory category, double price, EquipmentManager equipmentManager){
+        this.ID = equipmentManager.getID();
         this.title = title;
         this.category = category;
         this.price = price;
