@@ -18,7 +18,7 @@ public class RentManager {
         return id;
     }
 
-    public void addRent(Customer customer, List<Equipment> equipments, int days, int cost){
+    public void addRent(Customer customer, List<Equipment> equipments, int days, double cost){
         allRents.put(id, new Rent(customer, equipments, days, cost, this));
         activeRents.put(id, new Rent(customer, equipments, days, cost, this));
 
@@ -34,12 +34,12 @@ public class RentManager {
         id++;
     }
 
-    public void getRent(int id) {
+    public Rent getRent(int id) {
         if (!allRents.containsKey(id)) {
             System.out.println("ID not found");
-            return;
+            return null;
         }
-        allRents.get(id);
+        return allRents.get(id);
     }
 
     public void allRent(){
@@ -50,6 +50,16 @@ public class RentManager {
 
         for(Map.Entry<Integer, Rent> rent : allRents.entrySet()){
             System.out.println(rent.getValue());
+        }
+    }
+
+    public void stopRent(int id){
+        allRents.get(id).setStatus(RentStatus.COMPLETED);
+        List<Equipment> equipment = activeRents.get(id).getEquipments();
+        activeRents.remove(id);
+
+        for(Equipment equipment1 : equipment){
+            equipment1.setAvailability(true);
         }
     }
 

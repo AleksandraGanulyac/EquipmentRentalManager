@@ -18,7 +18,7 @@ public class Rent {
     private double cost;
     private RentStatus status;
 
-    Rent(Customer customer, List<Equipment> equipments, int days, int cost, RentManager rentManager){
+    Rent(Customer customer, List<Equipment> equipments, int days, double cost, RentManager rentManager){
         this.customer = customer;
         this.equipments = equipments;
         this.days = days;
@@ -41,6 +41,10 @@ public class Rent {
 
     public List<Equipment> getEquipments() {
         return equipments;
+    }
+
+    public Customer getCustomer() {
+        return customer;
     }
 }
 

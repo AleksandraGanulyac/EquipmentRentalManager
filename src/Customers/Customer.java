@@ -1,10 +1,16 @@
 package Customers;
 
+import Rent.Rent;
+
+import java.util.List;
+
 public class Customer {
     CustomerManager customerManager;
     private int ID;
     private String name;
     private int phone;
+    private List<Rent> allRents;
+    private List<Rent> activeRent;
 
     Customer(String name, int phone, CustomerManager customerManager){
         this.ID = customerManager.getID();
@@ -15,5 +21,19 @@ public class Customer {
     @Override
     public String toString(){
         return "ID: " + ID + " Name: " + name + " Phone: " + phone;
+    }
+
+    public void addRent(Rent rent){
+        allRents.add(rent);
+        activeRent.add(rent);
+    }
+
+    public void removeRent(int index, Rent rent){
+        allRents.set(index, rent);
+        activeRent.remove(index);
+    }
+
+    public int getID() {
+        return ID;
     }
 }

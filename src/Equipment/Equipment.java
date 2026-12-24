@@ -5,7 +5,7 @@ public class Equipment {
     EquipmentManager equipmentManager;
     private String title;
     private EquipmentCategory category;
-    private double price;
+    private double price; // в день
     private boolean availability;
 
     Equipment(String title, EquipmentCategory category, double price, EquipmentManager equipmentManager){
@@ -42,4 +42,6 @@ public class Equipment {
     public String toString(){
         return " ID: " + ID + " Name: " + title + " Category: " + category + " Price: " + price + " Availability: " + availability;
     }
+
+
 }

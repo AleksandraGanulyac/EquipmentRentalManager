@@ -37,7 +37,15 @@ public class EquipmentManager {
         }
 
         for(Map.Entry<Integer, Equipment> enter : equipments.entrySet()){
-            System.out.println("ID: " + enter.getKey() + enter.getValue());
+            System.out.println(enter.getValue());
+        }
+    }
+
+    public void getAvailableEquipment(){
+        for(Map.Entry<Integer, Equipment> enter : equipments.entrySet()){
+            if(enter.getValue().isAvailability()){
+                System.out.println(enter.getValue());
+            }
         }
     }
 }

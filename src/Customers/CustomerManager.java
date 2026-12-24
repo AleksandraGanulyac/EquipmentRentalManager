@@ -1,5 +1,7 @@
 package Customers;
 
+import Rent.Rent;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -15,4 +17,19 @@ public class CustomerManager {
     public int getID() {
         return ID;
     }
+
+    public void getAllCustomers(){
+         for(Map.Entry<Integer, Customer> customer : customers.entrySet()){
+             System.out.println(customer);
+         }
+    }
+
+    public Customer getCustomer(int id){
+         return customers.get(id);
+    }
+
+    public void addRent(int id, Rent rent){
+         customers.get(id).addRent(rent);
+    }
+
 }
