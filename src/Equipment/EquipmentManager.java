@@ -31,6 +31,11 @@ public class EquipmentManager {
     }
 
     public void getAllEquipment() {
+        if(equipments.isEmpty()){
+            System.out.println("There are no equipments.");
+            return;
+        }
+
         for(Map.Entry<Integer, Equipment> enter : equipments.entrySet()){
             System.out.println("ID: " + enter.getKey() + enter.getValue());
         }

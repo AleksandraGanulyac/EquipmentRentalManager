@@ -34,6 +34,10 @@ public class Equipment {
         return availability;
     }
 
+    public void setAvailability(boolean availability) {
+        this.availability = availability;
+    }
+
     @Override
     public String toString(){
         return " ID: " + ID + " Name: " + title + " Category: " + category + " Price: " + price + " Availability: " + availability;
