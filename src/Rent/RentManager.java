@@ -19,16 +19,19 @@ public class RentManager {
     }
 
     public void addRent(Customer customer, List<Equipment> equipments, int days, double cost){
-        allRents.put(id, new Rent(customer, equipments, days, cost, this));
-        activeRents.put(id, new Rent(customer, equipments, days, cost, this));
+        Rent rent = new Rent(customer, equipments, days, cost, this);
+        allRents.put(id, rent);
+        activeRents.put(id, rent);
 
         for(Equipment equipment : equipments){
-            if(!equipment.isAvailability()){
+            if(!equipment.isAvailability()) {
                 System.out.println("out of stock");
                 allRents.get(id).setStatus(RentStatus.CANCELLED);
                 activeRents.remove(id);
                 return;
             }
+        }
+        for(Equipment equipment : equipments){
             equipment.setAvailability(false);
         }
         id++;
@@ -50,6 +53,12 @@ public class RentManager {
 
         for(Map.Entry<Integer, Rent> rent : allRents.entrySet()){
             System.out.println(rent.getValue());
+        }
+    }
+
+    public void allActiveRent(){
+        for(Map.Entry<Integer, Rent> active : activeRents.entrySet()){
+            System.out.println(active.getValue());
         }
     }
 

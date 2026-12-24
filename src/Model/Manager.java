@@ -74,6 +74,8 @@ public class Manager {
         double price= 0;
         boolean priceValid = false;
 
+
+        System.out.println("Enter price: ");
         while(!priceValid){
             try {
                 price = Double.parseDouble(scanner.nextLine());
@@ -92,10 +94,12 @@ public class Manager {
         customerManager.getAllCustomers();
     }
 
+    //4
     public void addCustomer(){
         //String name, int Phone
         String name = null;
         boolean nameValid = false;
+        System.out.println("Enter name: ");
         while(!nameValid){
             try {
                 name = scanner.nextLine();
@@ -107,6 +111,7 @@ public class Manager {
         }
         int phone = 0;
         boolean phoneValid = false;
+        System.out.println("Enter phone: ");
         while(!phoneValid){
             try {
                 phone = Integer.parseInt(scanner.nextLine());
@@ -201,19 +206,62 @@ public class Manager {
     }
 
     //7. Поиск аренды по id
-    public void getRent(int id){
+    public void getRent(){
+        int id = 1;
+        boolean valid = false;
+        System.out.println("Enter rent ID: ");
+
+        while (!valid){
+            try {
+                id = Integer.parseInt(scanner.nextLine());
+                valid = true;
+            }
+            catch (Exception e){
+                System.out.println("Ошибка попробуйте снова");
+            }
+        }
+
         System.out.println(rentManager.getRent(id));
     }
 
     //8. Завершение аренды
-    public void stopRent(int id){
+    public void stopRent(){
+        rentManager.allActiveRent();
+        System.out.println("Выберите номер который хотите завершить: ");
+        int id = 1;
+        boolean valid = false;
+        while (!valid){
+            try {
+                id = Integer.parseInt(scanner.nextLine());
+                valid = true;
+            }
+            catch (Exception e){
+                System.out.println("Ошибка попробуйте снова");
+            }
+        }
+
+
         rentManager.stopRent(id);
         Customer customer = rentManager.getRent(id).getCustomer();
         customer.removeRent(id, rentManager.getRent(id));
     }
 
     //9. Отмена аренды
-    public void cancelRent(int id){
+    public void cancelRent(){
+        rentManager.allActiveRent();
+        System.out.println("Выберите номер который хотите завершить: ");
+        int id = 1;
+        boolean valid = false;
+        while (!valid){
+            try {
+                id = Integer.parseInt(scanner.nextLine());
+                valid = true;
+            }
+            catch (Exception e){
+                System.out.println("Ошибка попробуйте снова");
+            }
+        }
+
         rentManager.cancelation(id);
         Customer customer = rentManager.getRent(id).getCustomer();
         customer.removeRent(id, rentManager.getRent(id));

@@ -20,7 +20,7 @@ public class CustomerManager {
 
     public void getAllCustomers(){
          for(Map.Entry<Integer, Customer> customer : customers.entrySet()){
-             System.out.println(customer);
+             System.out.println(customer.getValue());
          }
     }
 

@@ -2,6 +2,7 @@ package Customers;
 
 import Rent.Rent;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Customer {
@@ -9,8 +10,8 @@ public class Customer {
     private int ID;
     private String name;
     private int phone;
-    private List<Rent> allRents;
-    private List<Rent> activeRent;
+    private List<Rent> allRents = new ArrayList<>();
+    private List<Rent> activeRent = new ArrayList<>();
 
     Customer(String name, int phone, CustomerManager customerManager){
         this.ID = customerManager.getID();
