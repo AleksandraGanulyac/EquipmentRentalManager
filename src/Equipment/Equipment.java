@@ -1,4 +1,39 @@
 package Equipment;
 
 public class Equipment {
+    EquipmentManager equipmentManager;
+    private String title;
+    private EquipmentCategory category;
+    private double price;
+    private boolean availability;
+
+    Equipment(String title, EquipmentCategory category, double price, EquipmentManager equipmentManager){
+        this.title = title;
+        this.category = category;
+        this.price = price;
+        this.equipmentManager = equipmentManager;
+
+        this.availability = true;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public EquipmentCategory getCategory() {
+        return category;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public boolean isAvailability() {
+        return availability;
+    }
+
+    @Override
+    public String toString(){
+        return " ID: " + equipmentManager.getID() + " Name: " + title + " Category: " + category + " Price: " + price + " Availability: " + availability;
+    }
 }
