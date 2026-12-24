@@ -1,13 +1,15 @@
 package Equipment;
 
 public class Equipment {
+    int ID;
     EquipmentManager equipmentManager;
     private String title;
     private EquipmentCategory category;
     private double price;
     private boolean availability;
 
-    Equipment(String title, EquipmentCategory category, double price, EquipmentManager equipmentManager){
+    Equipment(int ID, String title, EquipmentCategory category, double price, EquipmentManager equipmentManager){
+        this.ID = ID;
         this.title = title;
         this.category = category;
         this.price = price;
@@ -34,6 +36,6 @@ public class Equipment {
 
     @Override
     public String toString(){
-        return " ID: " + equipmentManager.getID() + " Name: " + title + " Category: " + category + " Price: " + price + " Availability: " + availability;
+        return " ID: " + ID + " Name: " + title + " Category: " + category + " Price: " + price + " Availability: " + availability;
     }
 }

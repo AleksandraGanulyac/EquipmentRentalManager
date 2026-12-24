@@ -13,7 +13,7 @@ public class EquipmentManager {
     }
 
     public void addEquipment(String title, EquipmentCategory category, double price){
-        equipments.put(ID, new Equipment(title, category, price, this));
+        equipments.put(ID, new Equipment(ID, title, category, price, this));
         ID++;
     }
 
