@@ -14,7 +14,6 @@ public class Rent {
     private Customer customer;
     private List<Equipment> equipments;
     private LocalDate start;
-    private LocalDate end;
     private int days;
     private double cost;
     private RentStatus status;
@@ -29,20 +28,15 @@ public class Rent {
         id = rentManager.getId();
         start = LocalDate.now();
         status = RentStatus.ACTIVE;
-        end = start.plusDays(days);
     }
 
     @Override
     public String toString(){
-        return "ID: " + id + " Customer: " + customer + " Equipments: " + equipments + " Start: " + start + " Days: " + days + " End: " + end + " Cost: " + cost + " Status: " + status;
+        return "ID: " + id + " Customer: " + customer + " Equipments: " + equipments + " Start: " + start + " Days: " + days +  " Cost: " + cost + " Status: " + status;
     }
 
     public void setStatus(RentStatus status) {
         this.status = status;
-    }
-
-    public LocalDate getEnd() {
-        return end;
     }
 
     public List<Equipment> getEquipments() {

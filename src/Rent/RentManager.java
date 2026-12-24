@@ -53,21 +53,6 @@ public class RentManager {
         }
     }
 
-    public void stopRent(){
-        for(int id = 1; id < activeRents.size(); id++){
-            if(LocalDate.now().isEqual(activeRents.get(id).getEnd())){
-                allRents.get(id).setStatus(RentStatus.COMPLETED);
-                List<Equipment> equipment = activeRents.get(id).getEquipments();
-                activeRents.remove(id);
-
-
-                for(Equipment equipment1 : equipment){
-                    equipment1.setAvailability(true);
-                }
-            }
-        }
-    }
-
     public void cancelation(int id){
         allRents.get(id).setStatus(RentStatus.CANCELLED);
         List<Equipment> equipment = activeRents.get(id).getEquipments();
